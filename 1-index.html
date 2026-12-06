@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apna Subdomain Lo - rahulmaida.com</title>
+<meta name="description" content="Rahul ke doston ke liye - rahulmaida.com par apna free subdomain request karo.">
+<style>
+  :root{
+    --navy:#0d1b3e; --navy2:#16265c; --gold:#f2b705; --gold2:#ffd75e;
+    --ink:#101828; --muted:#5b6472; --bg:#f4f6fb; --card:#ffffff;
+    --ok:#0e9f6e; --err:#d92d20; --line:#e4e9f2;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Sans',sans-serif;}
+  body{background:var(--bg); color:var(--ink); min-height:100vh;}
+  .hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%,#1e3a8a 100%);
+    color:#fff; padding:52px 20px 90px; text-align:center; position:relative; overflow:hidden;
+  }
+  .hero::after{content:''; position:absolute; inset:0;
+    background:radial-gradient(600px 300px at 80% -50px,rgba(242,183,5,.25),transparent 60%);}
+  .badge{display:inline-block; background:rgba(242,183,5,.15); color:var(--gold2);
+    border:1px solid rgba(242,183,5,.4); padding:6px 14px; border-radius:999px;
+    font-size:13px; letter-spacing:.5px; margin-bottom:16px; position:relative; z-index:1;}
+  .hero h1{font-size:clamp(26px,6vw,44px); font-weight:800; position:relative; z-index:1;}
+  .hero h1 span{color:var(--gold);}
+  .hero p{margin-top:12px; color:#c7d2fe; font-size:clamp(14px,3.5vw,17px); position:relative; z-index:1;}
+  .wrap{max-width:640px; margin:-56px auto 60px; padding:0 16px; position:relative; z-index:2;}
+  .card{background:var(--card); border-radius:18px; box-shadow:0 18px 45px rgba(13,27,62,.14);
+    padding:26px 22px; border:1px solid var(--line);}
+  .card h2{font-size:19px; margin-bottom:4px;}
+  .card .sub{color:var(--muted); font-size:14px; margin-bottom:20px;}
+  label{display:block; font-size:14px; font-weight:600; margin:16px 0 6px;}
+  label .opt{color:var(--muted); font-weight:400; font-size:12px;}
+  input,textarea{width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px;
+    font-size:15px; background:#fbfcfe; transition:border-color .15s, box-shadow .15s;}
+  input:focus,textarea:focus{outline:none; border-color:var(--navy2); box-shadow:0 0 0 3px rgba(22,38,92,.10); background:#fff;}
+  textarea{resize:vertical; min-height:76px;}
+  .subdomain-row{display:flex; align-items:center; gap:0;}
+  .subdomain-row input{border-radius:10px 0 0 10px; border-right:none;}
+  .subdomain-row .suffix{padding:12px 12px; background:#eef2fa; border:1.5px solid var(--line);
+    border-radius:0 10px 10px 0; color:var(--muted); font-size:14px; white-space:nowrap;}
+  .hint{font-size:12px; color:var(--muted); margin-top:5px;}
+  .field-err{font-size:12px; color:var(--err); margin-top:5px; display:none;}
+  .invalid input{border-color:var(--err);}
+  .invalid .field-err{display:block;}
+  button{width:100%; margin-top:22px; padding:15px; border:none; border-radius:12px;
+    background:linear-gradient(135deg,var(--gold),#e0a400); color:#231a00; font-size:16px;
+    font-weight:800; cursor:pointer; letter-spacing:.3px; transition:transform .1s, box-shadow .15s;
+    box-shadow:0 8px 20px rgba(242,183,5,.35);}
+  button:hover{transform:translateY(-1px);} button:active{transform:translateY(0);}
+  button:disabled{opacity:.6; cursor:wait; transform:none;}
+  .note{margin-top:14px; font-size:12.5px; color:var(--muted); text-align:center;}
+  .rules{max-width:640px; margin:0 auto 60px; padding:0 16px;}
+  .rule{display:flex; gap:12px; background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:14px 16px; margin-top:10px; align-items:flex-start;}
+  .rule .ico{font-size:20px; line-height:1.3;}
+  .rule b{font-size:14px;} .rule p{font-size:13px; color:var(--muted); margin-top:2px;}
+  .status{display:none; margin-top:18px; padding:14px 16px; border-radius:12px; font-size:14.5px; line-height:1.5;}
+  .status.ok{display:block; background:#e7f8f1; border:1px solid #a7e9cf; color:#065f46;}
+  .status.err{display:block; background:#fef1f0; border:1px solid #f5c6c2; color:#932019;}
+  footer{text-align:center; color:var(--muted); font-size:12.5px; padding:24px 16px 40px;}
+  footer a{color:var(--navy2); text-decoration:none; font-weight:600;}
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="badge">rahulmaida.com &middot; sirf doston ke liye</div>
+    <h1>Apna <span>subdomain</span> lo.</h1>
+    <p>Free. 2 minute ka form. Rahul approve karega, phir tumhara subdomain live.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h2>Subdomain request form</h2>
+      <div class="sub">Har person ko max 2 subdomains mil sakte hain.</div>
+      <form id="reqForm" novalidate>
+        <div class="field" id="f-name">
+          <label for="name">Tumhara naam</label>
+          <input id="name" name="name" type="text" placeholder="e.g. Dau Anshraj" autocomplete="name">
+          <div class="field-err">Naam likhna zaroori hai.</div>
+        </div>
+
+        <div class="field" id="f-contact">
+          <label for="contact">WhatsApp number ya email</label>
+          <input id="contact" name="contact" type="text" placeholder="e.g. 98XXXXXXXX ya naam@gmail.com" autocomplete="email">
+          <div class="hint">Subdomain live hone par isi par update milega.</div>
+          <div class="field-err">Sahi WhatsApp number ya email daalo.</div>
+        </div>
+
+        <div class="field" id="f-sub1">
+          <label for="sub1">Subdomain #1</label>
+          <div class="subdomain-row">
+            <input id="sub1" name="sub1" type="text" placeholder="dau" autocapitalize="off" autocomplete="off" spellcheck="false">
+            <span class="suffix">.rahulmaida.com</span>
+          </div>
+          <div class="hint">Sirf chhote letters, numbers aur hyphen (-). Jaise: dau, ansh-photography, gaming24</div>
+          <div class="field-err" id="sub1-err">Sirf lowercase letters, numbers aur hyphen allowed. Shuru ya end hyphen se nahi ho sakta.</div>
+        </div>
+
+        <div class="field" id="f-sub2">
+          <label for="sub2">Subdomain #2 <span class="opt">(optional)</span></label>
+          <div class="subdomain-row">
+            <input id="sub2" name="sub2" type="text" placeholder="dau-games" autocapitalize="off" autocomplete="off" spellcheck="false">
+            <span class="suffix">.rahulmaida.com</span>
+          </div>
+          <div class="field-err" id="sub2-err">Sirf lowercase letters, numbers aur hyphen allowed. Shuru ya end hyphen se nahi ho sakta.</div>
+        </div>
+
+        <div class="field" id="f-hosting">
+          <label for="hosting">Site kahan host karoge?</label>
+          <input id="hosting" name="hosting" type="text" placeholder="e.g. GitHub: username/repo ya Netlify link">
+          <div class="hint">GitHub Pages ho to apna username aur repo ka naam likh do. Netlify/Vercel ho to wahan ka URL.</div>
+          <div class="field-err">Hosting details zaroori hain, warna subdomain kis taraf point karega?</div>
+        </div>
+
+        <div class="field" id="f-about">
+          <label for="about">Site kis baare mein hai?</label>
+          <textarea id="about" name="about" placeholder="e.g. Meri photography portfolio site - Manali trip ke photos aur edits"></textarea>
+          <div class="field-err">Ek line mein bata do site kya hai.</div>
+        </div>
+
+        <button type="submit" id="submitBtn">Request bhejo</button>
+        <div class="note">Request seedha Rahul ke paas jaati hai. Spam ya galat content wale subdomains turant hat jaate hain.</div>
+        <div class="status" id="statusBox"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><div class="ico">1&#65039;&#8419;</div><div><b>Form bharo</b><p>Naam, contact, subdomain ka naam aur hosting details.</p></div></div>
+    <div class="rule"><div class="ico">2&#65039;&#8419;</div><div><b>Rahul approve karega</b><p>Request check hokar approve hoti hai, spam nahi chalega.</p></div></div>
+    <div class="rule"><div class="ico">3&#65039;&#8419;</div><div><b>Subdomain live</b><p>Approve hote hi tumhara subdomain tumhari hosting ko point kar dega, aur tumhe update mil jayega.</p></div></div>
+  </div>
+
+  <footer>
+    Made with &#10084;&#65039; by <a href="https://rahulmaida.com">Rahul Maida</a> &middot; MAIDASTUDY
+  </footer>
+
+<script>
+const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbykMSoZ6z0-WvAwgctFaCMwEnJNyrAaFqFnISpRS28gpNbuhF39ptmxbpAc6ERH4xMV/exec";
+const SUB_RE = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/;
+const RESERVED = new Set(["www","mail","smtp","imap","pop","ftp","api","app","get","admin","blog","shop","store","mail2","mx","ns1","ns2","test","dev","cdn","support","help","login","dashboard","rahul","study","maidastudy","learn"]);
+
+function setErr(fid, on, msg){
+  const el = document.getElementById(fid);
+  el.classList.toggle('invalid', !!on);
+  if(msg){ el.querySelector('.field-err').textContent = msg; }
+}
+function validSub(v){
+  if(!SUB_RE.test(v)) return false;
+  return true;
+}
+document.getElementById('reqForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const contact = document.getElementById('contact').value.trim();
+  const sub1 = document.getElementById('sub1').value.trim().toLowerCase();
+  const sub2 = document.getElementById('sub2').value.trim().toLowerCase();
+  const hosting = document.getElementById('hosting').value.trim();
+  const about = document.getElementById('about').value.trim();
+  document.getElementById('sub1').value = sub1;
+  document.getElementById('sub2').value = sub2;
+
+  let ok = true;
+  setErr('f-name', !name); if(!name) ok = false;
+  const contactOk = /^\S+@\S+\.\S+$/.test(contact) || /^\+?[0-9\s-]{8,15}$/.test(contact);
+  setErr('f-contact', !contactOk); if(!contactOk) ok = false;
+  let sub1Ok = validSub(sub1);
+  if(sub1Ok && RESERVED.has(sub1)){ setErr('f-sub1', true, 'Ye naam reserved hai, koi aur try karo.'); sub1Ok = false; ok = false; }
+  else setErr('f-sub1', !sub1Ok);
+  if(!sub1Ok && !RESERVED.has(sub1)) ok = false;
+  let sub2Ok = true;
+  if(sub2){
+    sub2Ok = validSub(sub2);
+    if(sub2Ok && RESERVED.has(sub2)){ setErr('f-sub2', true, 'Ye naam reserved hai, koi aur try karo.'); sub2Ok = false; }
+    else if(sub2Ok && sub2 === sub1){ setErr('f-sub2', true, 'Dono subdomain alag alag hone chahiye.'); sub2Ok = false; }
+    else setErr('f-sub2', !sub2Ok);
+    if(!sub2Ok) ok = false;
+  } else setErr('f-sub2', false);
+  setErr('f-hosting', !hosting); if(!hosting) ok = false;
+  setErr('f-about', !about); if(!about) ok = false;
+  if(!ok) return;
+
+  const btn = document.getElementById('submitBtn');
+  const box = document.getElementById('statusBox');
+  btn.disabled = true; btn.textContent = 'Bhej rahe hain...';
+  box.className = 'status'; box.textContent = '';
+
+  try{
+    const res = await fetch(WEBAPP_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({name, contact, sub1, sub2, hosting, about})
+    });
+    const data = await res.json();
+    if(data.status === 'ok'){
+      box.className = 'status ok';
+      box.innerHTML = 'Request mil gayi! &#127881;<br>Rahul approve karte hi <b>' + sub1 + '.rahulmaida.com</b>' + (sub2 ? ' aur <b>' + sub2 + '.rahulmaida.com</b>' : '') + ' live ho jayega. Update tumhare contact par aa jayega.';
+      document.getElementById('reqForm').reset();
+    } else if(data.status === 'limit'){
+      box.className = 'status err';
+      box.textContent = data.message || 'Is contact par pehle se 2 subdomains hain. Max 2 allowed hain.';
+    } else {
+      box.className = 'status err';
+      box.textContent = data.message || 'Kuch gadbad ho gayi. Thodi der baad try karo ya Rahul ko bata do.';
+    }
+  }catch(err){
+    box.className = 'status err';
+    box.textContent = 'Network problem lag rahi hai. Internet check karke dobara try karo.';
+  }
+  btn.disabled = false; btn.textContent = 'Request bhejo';
+});
+</script>
+</body>
+</html>
