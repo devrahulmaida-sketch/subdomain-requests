@@ -108,10 +108,16 @@
         </div>
 
         <div class="field" id="f-hosting">
-          <label for="hosting">Site kahan host karoge?</label>
-          <input id="hosting" name="hosting" type="text" placeholder="e.g. GitHub: username/repo ya Netlify link">
-          <div class="hint">GitHub Pages ho to apna username aur repo ka naam likh do. Netlify/Vercel ho to wahan ka URL.</div>
-          <div class="field-err">Hosting details zaroori hain, warna subdomain kis taraf point karega?</div>
+          <label for="hostType">Site kahan host karoge?</label>
+          <select id="hostType" style="width:100%;padding:13px;font-size:16px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-family:inherit">
+            <option value="github" selected>GitHub Pages (free, sabse easy) - recommended</option>
+            <option value="netlify">Netlify</option>
+            <option value="vercel">Vercel</option>
+            <option value="other">Kuch aur / pata nahi</option>
+          </select>
+          <input id="hosting" name="hosting" type="text" style="margin-top:8px" placeholder="Tumhara GitHub username, e.g. rohan123">
+          <div class="hint" id="hostHint">Bas apna GitHub username likh do. Repo ka naam pata nahi to koi baat nahi, wo baad mein bhi ho jayega. GitHub account nahi hai? github.com pe free bana lo.</div>
+          <div class="field-err">Ye zaroori hai, warna subdomain kis taraf point karega?</div>
         </div>
 
         <div class="field" id="f-about">
@@ -157,7 +163,9 @@ document.getElementById('reqForm').addEventListener('submit', async (e) => {
   const contact = document.getElementById('contact').value.trim();
   const sub1 = document.getElementById('sub1').value.trim().toLowerCase();
   const sub2 = document.getElementById('sub2').value.trim().toLowerCase();
-  const hosting = document.getElementById('hosting').value.trim();
+  const hostType = document.getElementById('hostType').value;
+  const hostVal = document.getElementById('hosting').value.trim();
+  const hosting = hostVal ? ({github:'GitHub Pages: ',netlify:'Netlify: ',vercel:'Vercel: ',other:'Other: '}[hostType] + hostVal) : '';
   const about = document.getElementById('about').value.trim();
   document.getElementById('sub1').value = sub1;
   document.getElementById('sub2').value = sub2;
@@ -211,6 +219,8 @@ document.getElementById('reqForm').addEventListener('submit', async (e) => {
   }
   btn.disabled = false; btn.textContent = 'Request bhejo';
 });
+const HT={github:['Tumhara GitHub username, e.g. rohan123','Bas apna GitHub username likh do. Repo ka naam pata nahi to koi baat nahi, wo baad mein bhi ho jayega. GitHub account nahi hai? github.com pe free bana lo.'],netlify:['Netlify site URL, e.g. mysite.netlify.app','Apni Netlify site ka URL likho.'],vercel:['Vercel site URL, e.g. mysite.vercel.app','Apni Vercel site ka URL likho.'],other:['Jahan host karoge uska naam/URL, ya "pata nahi"','Pata nahi hai to "pata nahi" likh do, Rahul GitHub Pages se help kar denge.']};
+document.getElementById('hostType').addEventListener('change',function(){const h=HT[this.value];const i=document.getElementById('hosting');i.placeholder=h[0];document.getElementById('hostHint').textContent=h[1];});
 </script>
 </body>
 </html>
